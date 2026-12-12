@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>麦と灯 MUGI to AKARI｜毎朝焼きたての街のパン屋</title>
+<meta name="description" content="国産小麦と自家製酵母で、毎朝ていねいに焼き上げる街のパン屋「麦と灯」。※ポートフォリオ用の架空店舗です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf5ec;
+    --paper:#f3eadb;
+    --wheat:#e7d3ae;
+    --crust:#b5763a;
+    --crust-dark:#8a5324;
+    --ink:#3b2a1d;
+    --muted:#7a6656;
+    --white:#fffdf9;
+    --radius:20px;
+    --shadow:0 18px 40px -20px rgba(91,58,28,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Zen Kaku Gothic New",sans-serif;
+    color:var(--ink);background:var(--cream);
+    line-height:1.9;letter-spacing:.04em;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .mincho{font-family:"Shippori Mincho",serif}
+  .en{font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.08em}
+  .container{width:min(1120px,90%);margin-inline:auto}
+  section{padding:120px 0}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    transition:background .3s, box-shadow .3s;
+  }
+  header.scrolled{background:rgba(250,245,236,.92);backdrop-filter:blur(8px);box-shadow:0 2px 20px rgba(59,42,29,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:"Shippori Mincho",serif;font-size:1.35rem;font-weight:700}
+  .logo small{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:.15em;line-height:1}
+  .nav ul{display:flex;gap:34px;list-style:none;font-size:.9rem}
+  .nav ul a{position:relative;padding:4px 0}
+  .nav ul a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--crust);transition:width .3s}
+  .nav ul a:hover::after{width:100%}
+  .nav-cta{background:var(--ink);color:var(--white);padding:10px 22px;border-radius:999px;font-size:.85rem;transition:background .3s}
+  .nav-cta:hover{background:var(--crust-dark)}
+  .hamburger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;position:relative}
+  .hamburger span{position:absolute;left:8px;width:24px;height:2px;background:var(--ink);transition:.3s}
+  .hamburger span:nth-child(1){top:13px}.hamburger span:nth-child(2){top:19px}.hamburger span:nth-child(3){top:25px}
+  .hamburger.open span:nth-child(1){top:19px;transform:rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){top:19px;transform:rotate(-45deg)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;display:grid;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(231,211,174,.7), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(181,118,58,.18), transparent 40%),
+      var(--cream);
+  }
+  .hero-inner{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+  .hero-label{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;color:var(--crust-dark);margin-bottom:28px}
+  .hero-label::before{content:"";width:36px;height:1px;background:var(--crust)}
+  .hero h1{font-family:"Shippori Mincho",serif;font-size:clamp(2.3rem,5vw,3.8rem);line-height:1.5;font-weight:700;letter-spacing:.08em}
+  .hero h1 em{font-style:normal;color:var(--crust)}
+  .hero p{margin-top:28px;color:var(--muted);max-width:30em}
+  .hero-btns{display:flex;gap:16px;margin-top:42px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:999px;font-weight:500;font-size:.95rem;transition:transform .25s, box-shadow .25s, background .25s}
+  .btn-primary{background:var(--crust);color:var(--white);box-shadow:0 12px 24px -10px rgba(181,118,58,.7)}
+  .btn-primary:hover{transform:translateY(-3px);background:var(--crust-dark)}
+  .btn-ghost{border:1px solid var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--white)}
+  .hero-visual{position:relative;aspect-ratio:1/1}
+  .hero-circle{position:absolute;inset:6%;border-radius:50%;background:linear-gradient(145deg,var(--wheat),#d9b98a);box-shadow:var(--shadow)}
+  .hero-circle::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px dashed rgba(138,83,36,.35);animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero-bread{position:absolute;inset:14%;animation:float 6s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-12px)}}
+  .badge{
+    position:absolute;right:0;bottom:8%;width:130px;height:130px;border-radius:50%;
+    background:var(--ink);color:var(--wheat);display:grid;place-items:center;text-align:center;
+    font-size:.75rem;line-height:1.5;box-shadow:var(--shadow);transform:rotate(-8deg)
+  }
+  .badge strong{display:block;font-family:"Shippori Mincho",serif;font-size:1.7rem;color:var(--white)}
+  .scroll-down{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:.7rem;letter-spacing:.3em;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px}
+  .scroll-down::after{content:"";width:1px;height:46px;background:linear-gradient(var(--crust),transparent);animation:line 2s ease-in-out infinite}
+  @keyframes line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- section title ---------- */
+  .sec-title{text-align:center;margin-bottom:64px}
+  .sec-title .en{display:block;font-size:1.1rem;color:var(--crust)}
+  .sec-title h2{font-family:"Shippori Mincho",serif;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:.12em;margin-top:6px}
+  .sec-title p{color:var(--muted);margin-top:16px;font-size:.95rem}
+
+  /* ---------- concept ---------- */
+  .concept{background:var(--white)}
+  .concept-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .concept-img{position:relative;border-radius:200px 200px var(--radius) var(--radius);overflow:hidden;aspect-ratio:4/5;background:linear-gradient(180deg,#f0dfc2,#d7b07a)}
+  .concept-img svg{position:absolute;inset:0;width:100%;height:100%}
+  .concept-text .en{color:var(--crust)}
+  .concept-text h2{font-family:"Shippori Mincho",serif;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.7;margin:10px 0 30px}
+  .concept-text p+p{margin-top:1.2em}
+  .concept-text p{color:var(--muted)}
+  .sign{margin-top:36px;font-family:"Shippori Mincho",serif;color:var(--ink)}
+  .sign small{display:block;color:var(--muted);font-size:.8rem}
+
+  /* ---------- features ---------- */
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .feature{background:var(--white);border-radius:var(--radius);padding:44px 34px;box-shadow:var(--shadow);position:relative}
+  .feature .num{position:absolute;top:22px;right:28px;font-family:"Cormorant Garamond",serif;font-size:3rem;color:var(--wheat);line-height:1}
+  .feature .icon{width:64px;height:64px;border-radius:50%;background:var(--paper);display:grid;place-items:center;margin-bottom:24px}
+  .feature h3{font-family:"Shippori Mincho",serif;font-size:1.2rem;margin-bottom:12px}
+  .feature p{font-size:.92rem;color:var(--muted)}
+
+  /* ---------- menu ---------- */
+  .menu{background:var(--paper)}
+  .tabs{display:flex;justify-content:center;gap:10px;margin-bottom:48px;flex-wrap:wrap}
+  .tab{border:1px solid var(--crust);background:none;color:var(--crust-dark);padding:9px 24px;border-radius:999px;cursor:pointer;font:inherit;font-size:.88rem;transition:.25s}
+  .tab.active,.tab:hover{background:var(--crust);color:var(--white)}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .item{background:var(--white);border-radius:var(--radius);overflow:hidden;transition:transform .3s, box-shadow .3s, opacity .3s}
+  .item:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .item.hide{display:none}
+  .item-img{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+  .item-img svg{width:62%}
+  .tag{position:absolute;top:16px;left:16px;background:var(--ink);color:var(--white);font-size:.7rem;padding:4px 12px;border-radius:999px}
+  .item-body{padding:24px 26px 28px}
+  .item-body h3{font-family:"Shippori Mincho",serif;font-size:1.1rem}
+  .item-body .en{font-size:.85rem;color:var(--muted)}
+  .item-body p{font-size:.86rem;color:var(--muted);margin:10px 0 16px;line-height:1.8}
+  .price{font-family:"Shippori Mincho",serif;font-size:1.2rem;color:var(--crust-dark)}
+  .price small{font-size:.75rem;color:var(--muted);margin-left:4px}
+
+  /* ---------- timeline ---------- */
+  .schedule{background:var(--ink);color:var(--paper)}
+  .schedule .sec-title h2{color:var(--white)}
+  .schedule .sec-title p{color:#c9b6a2}
+  .timeline{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+  .timeline::before{content:"";position:absolute;top:38px;left:10%;right:10%;height:1px;background:rgba(231,211,174,.35)}
+  .tl{text-align:center;padding:0 10px;position:relative}
+  .tl .time{width:76px;height:76px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;background:var(--crust);color:var(--white);font-family:"Cormorant Garamond",serif;font-size:1.3rem;position:relative;z-index:1}
+  .tl:nth-child(odd) .time{background:var(--wheat);color:var(--ink)}
+  .tl h4{font-family:"Shippori Mincho",serif;font-size:1rem;color:var(--white)}
+  .tl p{font-size:.8rem;color:#c9b6a2;margin-top:6px;line-height:1.7}
+
+  /* ---------- voice ---------- */
+  .voice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .voice{background:var(--white);border-radius:var(--radius);padding:36px 32px;position:relative}
+  .voice::before{content:"“";position:absolute;top:6px;left:22px;font-family:"Cormorant Garamond",serif;font-size:5rem;color:var(--wheat);line-height:1}
+  .voice p{font-size:.92rem;color:var(--muted);position:relative}
+  .voice-who{display:flex;align-items:center;gap:14px;margin-top:24px;padding-top:20px;border-top:1px dashed var(--wheat)}
+  .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:"Shippori Mincho",serif;color:var(--white)}
+  .voice-who strong{font-size:.9rem;display:block;line-height:1.4}
+  .voice-who small{font-size:.75rem;color:var(--muted)}
+  .stars{color:var(--crust);font-size:.8rem;letter-spacing:.15em;margin-bottom:10px}
+
+  /* ---------- access ---------- */
+  .access{background:var(--white)}
+  .access-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:stretch}
+  .map{border-radius:var(--radius);overflow:hidden;background:var(--paper);min-height:360px;position:relative}
+  .map svg{width:100%;height:100%;position:absolute;inset:0}
+  .info dl{display:grid;grid-template-columns:7em 1fr;border-top:1px solid var(--wheat)}
+  .info dt,.info dd{padding:20px 0;border-bottom:1px solid var(--wheat);font-size:.93rem}
+  .info dt{font-weight:700;color:var(--crust-dark)}
+  .info dd{color:var(--muted)}
+
+  /* ---------- cta ---------- */
+  .cta{padding:100px 0;text-align:center;background:linear-gradient(135deg,var(--crust),var(--crust-dark));color:var(--white);position:relative;overflow:hidden}
+  .cta::before,.cta::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+  .cta::before{width:420px;height:420px;top:-200px;left:-120px}
+  .cta::after{width:300px;height:300px;bottom:-160px;right:-60px}
+  .cta h2{font-family:"Shippori Mincho",serif;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.7;position:relative}
+  .cta p{margin:16px 0 36px;opacity:.85;position:relative}
+  .cta .btn{background:var(--white);color:var(--crust-dark);position:relative}
+  .cta .btn:hover{transform:translateY(-3px)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#c9b6a2;padding:56px 0 32px;font-size:.82rem}
+  .foot{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
+  footer .logo{color:var(--white)}
+  footer .logo small{color:#c9b6a2}
+  .sns{display:flex;gap:12px}
+  .sns a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(231,211,174,.4);display:grid;place-items:center;transition:.25s}
+  .sns a:hover{background:var(--crust);border-color:var(--crust)}
+  .note{margin-top:40px;padding-top:24px;border-top:1px solid rgba(231,211,174,.2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.75rem}
+
+  /* ---------- スマホ用 下部固定ボタン ---------- */
+  .fixed-cta{display:none}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease, transform .9s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    section{padding:88px 0}
+    .nav ul,.nav-cta{display:none}
+    .hamburger{display:block}
+    .nav ul.open{
+      display:flex;flex-direction:column;position:fixed;inset:76px 0 auto 0;background:var(--cream);
+      padding:30px 5%;gap:20px;box-shadow:0 20px 30px rgba(59,42,29,.1)
+    }
+    .hero-inner,.concept-inner,.access-inner{grid-template-columns:1fr;gap:48px}
+    .hero-visual{max-width:420px;margin-inline:auto;width:100%}
+    .features-grid,.menu-grid,.voice-grid{grid-template-columns:1fr 1fr}
+    .timeline{grid-template-columns:1fr;gap:28px;max-width:360px;margin-inline:auto}
+    .timeline::before{top:0;bottom:0;left:38px;right:auto;width:1px;height:auto}
+    .tl{display:grid;grid-template-columns:76px 1fr;gap:20px;text-align:left;align-items:center;padding:0}
+    .tl .time{margin:0}
+    body{padding-bottom:76px}
+    .fixed-cta{
+      display:grid;grid-template-columns:1fr 1fr;gap:10px;
+      position:fixed;left:0;right:0;bottom:0;z-index:60;
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(250,245,236,.96);backdrop-filter:blur(8px);
+      box-shadow:0 -6px 20px rgba(59,42,29,.12);
+    }
+    .fixed-cta a{
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      height:52px;border-radius:999px;font-weight:700;font-size:.92rem;
+    }
+    .fixed-cta .call{background:var(--crust);color:var(--white)}
+    .fixed-cta .reserve{background:var(--ink);color:var(--white)}
+  }
+  @media (max-width:600px){
+    .features-grid,.menu-grid,.voice-grid{grid-template-columns:1fr}
+    .badge{width:104px;height:104px}
+    .badge strong{font-size:1.3rem}
+    .info dl{grid-template-columns:1fr}
+    .info dt{padding-bottom:0;border-bottom:0}
+    .info dd{padding-top:4px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======== SVG パーツ（パンのイラスト） ======== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gCrust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d79a55"/><stop offset="1" stop-color="#9c5c26"/>
+    </linearGradient>
+    <linearGradient id="gLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1c98a"/><stop offset="1" stop-color="#c98a45"/>
+    </linearGradient>
+    <linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5672f"/><stop offset="1" stop-color="#6b3c16"/>
+    </linearGradient>
+    <!-- カンパーニュ -->
+    <symbol id="campagne" viewBox="0 0 200 160">
+      <ellipse cx="100" cy="140" rx="80" ry="10" fill="rgba(80,45,15,.18)"/>
+      <path d="M20 100 C20 40 70 18 100 18 C130 18 180 40 180 100 C180 132 150 140 100 140 C50 140 20 132 20 100Z" fill="url(#gCrust)"/>
+      <path d="M45 70 Q100 40 155 70" stroke="#f3dbb0" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>
+      <path d="M40 95 Q100 65 160 95" stroke="#f3dbb0" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>
+      <path d="M50 118 Q100 96 150 118" stroke="#f3dbb0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+      <g fill="#fff8ea" opacity=".9"><circle cx="70" cy="50" r="2"/><circle cx="120" cy="46" r="1.6"/><circle cx="140" cy="82" r="2"/><circle cx="60" cy="106" r="1.6"/><circle cx="110" cy="110" r="2"/></g>
+    </symbol>
+    <!-- クロワッサン -->
+    <symbol id="croissant" viewBox="0 0 200 160">
+      <ellipse cx="100" cy="138" rx="80" ry="9" fill="rgba(80,45,15,.18)"/>
+      <path d="M14 110 C30 60 70 40 100 40 C130 40 170 60 186 110 C170 118 150 112 140 104 C130 124 70 124 60 104 C50 112 30 118 14 110Z" fill="url(#gLight)"/>
+      <path d="M60 104 C62 72 80 50 100 46 C120 50 138 72 140 104" fill="none" stroke="#a7652b" stroke-width="4" stroke-linecap="round"/>
+      <path d="M100 46 L100 120" stroke="#a7652b" stroke-width="4" stroke-linecap="round"/>
+      <path d="M36 98 C44 76 60 62 76 56" fill="none" stroke="#a7652b" stroke-width="4" stroke-linecap="round"/>
+      <path d="M164 98 C156 76 140 62 124 56" fill="none" stroke="#a7652b" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <!-- バゲット -->
+    <symbol id="baguette" viewBox="0 0 200 160">
+      <ellipse cx="100" cy="132" rx="88" ry="8" fill="rgba(80,45,15,.18)"/>
+      <g transform="rotate(-18 100 80)">
+        <rect x="10" y="62" width="180" height="44" rx="22" fill="url(#gCrust)"/>
+        <g stroke="#f3dbb0" stroke-width="5" stroke-linecap="round" opacity=".9">
+          <path d="M38 76 L62 90"/><path d="M74 72 L98 88"/><path d="M110 72 L134 88"/><path d="M146 74 L168 88"/>
+        </g>
+      </g>
+    </symbol>
+    <!-- 食パン -->
+    <symbol id="shokupan" viewBox="0 0 200 160">
+      <ellipse cx="100" cy="142" rx="74" ry="9" fill="rgba(80,45,15,.18)"/>
+      <path d="M34 140 L34 70 C20 66 20 30 52 26 C64 14 84 18 100 26 C116 18 136 14 148 26 C180 30 180 66 166 70 L166 140Z" fill="url(#gCrust)"/>
+      <path d="M46 136 L46 74 C36 70 36 40 58 38 C70 28 86 32 100 40 C114 32 130 28 142 38 C164 40 164 70 154 74 L154 136Z" fill="#fbecd2"/>
+      <g fill="#ead2a6"><circle cx="80" cy="80" r="2"/><circle cx="120" cy="96" r="2"/><circle cx="96" cy="118" r="2"/><circle cx="130" cy="64" r="1.6"/></g>
+    </symbol>
+    <!-- あんぱん -->
+    <symbol id="anpan" viewBox="0 0 200 160">
+      <ellipse cx="100" cy="136" rx="70" ry="9" fill="rgba(80,45,15,.18)"/>
+      <ellipse cx="100" cy="92" rx="70" ry="46" fill="url(#gDark)"/>
+      <ellipse cx="86" cy="72" rx="26" ry="10" fill="#fff" opacity=".18"/>
+      <circle cx="100" cy="62" r="7" fill="#e9b7b2"/>
+      <g fill="#f8f0de"><circle cx="90" cy="58" r="1.6"/><circle cx="108" cy="56" r="1.6"/><circle cx="96" cy="50" r="1.4"/><circle cx="112" cy="64" r="1.4"/></g>
+    </symbol>
+    <!-- シナモンロール -->
+    <symbol id="cinnamon" viewBox="0 0 200 160">
+      <ellipse cx="100" cy="136" rx="72" ry="9" fill="rgba(80,45,15,.18)"/>
+      <circle cx="100" cy="84" r="62" fill="url(#gLight)"/>
+      <path d="M100 84 m0 -8 a8 8 0 1 1 -8 8 a16 16 0 1 1 16 16 a24 24 0 1 1 -24 -24 a32 32 0 1 1 32 32 a40 40 0 1 1 -40 -40 a48 48 0 1 1 48 48" fill="none" stroke="#9c5c26" stroke-width="5" stroke-linecap="round"/>
+      <path d="M60 60 Q80 70 72 90 Q90 96 104 82 Q120 100 140 90 Q130 70 146 58" fill="none" stroke="#fff8ea" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+    </symbol>
+    <!-- ライ麦パン -->
+    <symbol id="rye" viewBox="0 0 200 160">
+      <ellipse cx="100" cy="138" rx="82" ry="9" fill="rgba(80,45,15,.18)"/>
+      <ellipse cx="100" cy="92" rx="82" ry="44" fill="url(#gDark)"/>
+      <ellipse cx="100" cy="88" rx="74" ry="36" fill="none" stroke="#e9d3b0" stroke-width="1.5" stroke-dasharray="2 7" opacity=".7"/>
+      <g stroke="#e9d3b0" stroke-width="5" stroke-linecap="round" opacity=".85">
+        <path d="M60 70 L72 110"/><path d="M92 62 L104 116"/><path d="M124 64 L136 112"/>
+      </g>
+    </symbol>
+    <!-- サンドイッチ -->
+    <symbol id="sandwich" viewBox="0 0 200 160">
+      <ellipse cx="100" cy="140" rx="80" ry="9" fill="rgba(80,45,15,.18)"/>
+      <path d="M24 92 C24 70 50 62 100 62 C150 62 176 70 176 92Z" fill="url(#gLight)"/>
+      <path d="M22 96 Q40 86 58 98 Q76 86 94 98 Q112 86 130 98 Q148 86 166 98 Q172 94 178 96 L178 104 L22 104Z" fill="#8fbf5a"/>
+      <rect x="24" y="102" width="152" height="10" rx="3" fill="#e9564b"/>
+      <rect x="28" y="111" width="144" height="8" rx="3" fill="#f6d36b"/>
+      <path d="M22 118 L178 118 C178 132 160 136 100 136 C40 136 22 132 22 118Z" fill="url(#gLight)"/>
+      <g fill="#fff3da"><ellipse cx="70" cy="74" rx="3" ry="1.6"/><ellipse cx="100" cy="70" rx="3" ry="1.6"/><ellipse cx="130" cy="75" rx="3" ry="1.6"/></g>
+    </symbol>
+    <!-- 惣菜パン（カレーパン） -->
+    <symbol id="curry" viewBox="0 0 200 160">
+      <ellipse cx="100" cy="136" rx="76" ry="9" fill="rgba(80,45,15,.18)"/>
+      <path d="M26 100 C26 60 66 44 100 44 C134 44 174 60 174 100 C174 124 140 132 100 132 C60 132 26 124 26 100Z" fill="url(#gCrust)"/>
+      <g fill="#f3d59a">
+        <circle cx="60" cy="70" r="3"/><circle cx="76" cy="60" r="3"/><circle cx="96" cy="56" r="3"/><circle cx="118" cy="58" r="3"/><circle cx="138" cy="66" r="3"/>
+        <circle cx="52" cy="92" r="3"/><circle cx="70" cy="82" r="3"/><circle cx="90" cy="76" r="3"/><circle cx="112" cy="76" r="3"/><circle cx="132" cy="84" r="3"/><circle cx="150" cy="92" r="3"/>
+        <circle cx="62" cy="108" r="3"/><circle cx="84" cy="100" r="3"/><circle cx="106" cy="98" r="3"/><circle cx="128" cy="104" r="3"/><circle cx="146" cy="112" r="3"/>
+        <circle cx="80" cy="120" r="3"/><circle cx="104" cy="118" r="3"/><circle cx="124" cy="122" r="3"/>
+      </g>
+    </symbol>
+    <!-- 小麦 -->
+    <symbol id="wheat" viewBox="0 0 40 120">
+      <path d="M20 118 L20 20" stroke="currentColor" stroke-width="2" fill="none"/>
+      <g fill="currentColor">
+        <ellipse cx="20" cy="12" rx="4" ry="9"/>
+        <ellipse cx="13" cy="30" rx="4" ry="9" transform="rotate(-30 13 30)"/><ellipse cx="27" cy="30" rx="4" ry="9" transform="rotate(30 27 30)"/>
+        <ellipse cx="13" cy="48" rx="4" ry="9" transform="rotate(-30 13 48)"/><ellipse cx="27" cy="48" rx="4" ry="9" transform="rotate(30 27 48)"/>
+        <ellipse cx="13" cy="66" rx="4" ry="9" transform="rotate(-30 13 66)"/><ellipse cx="27" cy="66" rx="4" ry="9" transform="rotate(30 27 66)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ======== HEADER ======== -->
+<header id="header">
+  <div class="container nav">
+    <a href="#top" class="logo">
+      <svg width="22" height="48" style="color:var(--crust)"><use href="#wheat"/></svg>
+      <span>麦と灯<small>MUGI to AKARI</small></span>
+    </a>
+    <ul id="menuList">
+      <li><a href="#concept">コンセプト</a></li>
+      <li><a href="#feature">こだわり</a></li>
+      <li><a href="#menu">メニュー</a></li>
+      <li><a href="#schedule">焼き上がり</a></li>
+      <li><a href="#access">アクセス</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">ご予約・お取り置き</a>
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ======== HERO ======== -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="reveal">
+      <span class="hero-label en">Since 2019 — Bakery &amp; Café</span>
+      <h1>朝いちばんの<br><em>ぬくもり</em>を、<br>あなたの食卓へ。</h1>
+      <p>北海道産の小麦と、店で育てた自家製酵母。<br>毎朝4時から仕込む、まいにち食べたくなるパンを、<br>小さな街の角で焼いています。</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-primary">メニューを見る →</a>
+        <a href="#access" class="btn btn-ghost">店舗情報</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-circle"></div>
+      <svg class="hero-bread" viewBox="0 0 200 160"><use href="#campagne"/></svg>
+      <div class="badge"><div>毎朝<strong>7:00</strong>焼きたて</div></div>
+    </div>
+  </div>
+  <div class="scroll-down en">SCROLL</div>
+</section>
+
+<!-- ======== CONCEPT ======== -->
+<section class="concept" id="concept">
+  <div class="container concept-inner">
+    <div class="concept-img reveal">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="500" fill="url(#gLight)" opacity=".25"/>
+        <circle cx="300" cy="110" r="60" fill="#fff4dc" opacity=".8"/>
+        <g style="color:#a7652b" opacity=".55">
+          <svg x="40" y="170" width="50" height="150"><use href="#wheat"/></svg>
+          <svg x="80" y="140" width="50" height="150"><use href="#wheat"/></svg>
+          <svg x="300" y="180" width="50" height="150"><use href="#wheat"/></svg>
+        </g>
+        <rect x="0" y="380" width="400" height="120" fill="#8a5324" opacity=".85"/>
+        <svg x="40" y="250" width="200" height="160"><use href="#campagne"/></svg>
+        <svg x="190" y="270" width="190" height="150"><use href="#croissant"/></svg>
+      </svg>
+    </div>
+    <div class="concept-text reveal">
+      <span class="en">Our Concept</span>
+      <h2>パンは、<br>まいにちの暮らしを<br>そっと照らす「灯り」。</h2>
+      <p>店名の「麦と灯」には、まだ街が眠っている時間から灯りをともし、麦と向き合う――そんな私たちの朝の風景を込めました。</p>
+      <p>特別な日のごちそうではなく、毎朝の食卓に、さりげなく並ぶパンでありたい。だからこそ、素材も製法も、正直に。噛むほどに広がる麦の甘みを、ぜひ味わってください。</p>
+      <p class="sign">店主・パン職人　灯野 麦<small>※架空の人物です</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- ======== FEATURES ======== -->
+<section id="feature">
+  <div class="container">
+    <div class="sec-title reveal">
+      <span class="en">Our Commitment</span>
+      <h2>3つのこだわり</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature reveal">
+        <span class="num">01</span>
+        <div class="icon"><svg width="22" height="56" style="color:var(--crust)"><use href="#wheat"/></svg></div>
+        <h3>北海道産小麦100%</h3>
+        <p>契約農家から届く国産小麦を、パンごとに数種類ブレンド。香ばしさと、もっちりとした食感を引き出します。</p>
+      </div>
+      <div class="feature reveal">
+        <span class="num">02</span>
+        <div class="icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b5763a" stroke-width="1.6" stroke-linecap="round"><path d="M8 3h8M9 3v5L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18L15 8V3"/><circle cx="10" cy="15" r="1"/><circle cx="14" cy="17" r="1"/><circle cx="12" cy="12.5" r=".7"/></svg>
+        </div>
+        <h3>レーズン由来の自家製酵母</h3>
+        <p>5年以上継ぎ足してきた自家製酵母で、低温長時間発酵。素朴でやさしい酸味と、深い旨みが生まれます。</p>
+      </div>
+      <div class="feature reveal">
+        <span class="num">03</span>
+        <div class="icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b5763a" stroke-width="1.6" stroke-linecap="round"><path d="M12 3c2 3 4 4.5 4 8a4 4 0 0 1-8 0c0-2 1-3 1.5-4 .5 1.5 1.5 2 2.5 2 0-2-1-4 0-6Z"/><path d="M5 21h14"/></svg>
+        </div>
+        <h3>石窯でその日に焼く</h3>
+        <p>添加物・保存料は使いません。その日焼いたパンは、その日のうちに。売り切れ次第、閉店いたします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== MENU ======== -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="sec-title reveal">
+      <span class="en">Menu</span>
+      <h2>今日のパン</h2>
+      <p>季節によりラインナップが変わります。</p>
+    </div>
+    <div class="tabs reveal" role="tablist">
+      <button class="tab active" data-filter="all">すべて</button>
+      <button class="tab" data-filter="hard">ハード系</button>
+      <button class="tab" data-filter="soft">ソフト系</button>
+      <button class="tab" data-filter="meal">お食事パン</button>
+      <button class="tab" data-filter="sweet">おやつパン</button>
+    </div>
+    <div class="menu-grid">
+      <article class="item reveal" data-cat="hard">
+        <div class="item-img" style="background:#efe2cb"><span class="tag">人気No.1</span><svg viewBox="0 0 200 160"><use href="#campagne"/></svg></div>
+        <div class="item-body">
+          <h3>灯りのカンパーニュ</h3><span class="en">Pain de Campagne</span>
+          <p>自家製酵母と全粒粉で48時間かけて発酵。酸味は控えめで、スープにもよく合います。</p>
+          <span class="price">¥680<small>税込 / 1/2カット ¥350</small></span>
+        </div>
+      </article>
+      <article class="item reveal" data-cat="soft">
+        <div class="item-img" style="background:#f6e6c8"><span class="tag">朝限定</span><svg viewBox="0 0 200 160"><use href="#croissant"/></svg></div>
+        <div class="item-body">
+          <h3>発酵バターのクロワッサン</h3><span class="en">Croissant</span>
+          <p>フランス産発酵バターを27層に折り込み。外はパリッと、中はしっとり軽やかに。</p>
+          <span class="price">¥320<small>税込</small></span>
+        </div>
+      </article>
+      <article class="item reveal" data-cat="hard">
+        <div class="item-img" style="background:#ecdcc0"><svg viewBox="0 0 200 160"><use href="#baguette"/></svg></div>
+        <div class="item-body">
+          <h3>麦のバゲット</h3><span class="en">Baguette Tradition</span>
+          <p>香ばしいクラストと、気泡の大きなもちもちのクラム。まずはそのまま、ひと口。</p>
+          <span class="price">¥380<small>税込</small></span>
+        </div>
+      </article>
+      <article class="item reveal" data-cat="soft">
+        <div class="item-img" style="background:#f5ead6"><span class="tag">予約可</span><svg viewBox="0 0 200 160"><use href="#shokupan"/></svg></div>
+        <div class="item-body">
+          <h3>はちみつ角食パン</h3><span class="en">Honey Shokupan</span>
+          <p>国産はちみつと牛乳で仕込んだ、ふんわり甘い食パン。トーストすると香りが一層。</p>
+          <span class="price">¥540<small>税込 / 1斤</small></span>
+        </div>
+      </article>
+      <article class="item reveal" data-cat="sweet">
+        <div class="item-img" style="background:#eadac2"><svg viewBox="0 0 200 160"><use href="#anpan"/></svg></div>
+        <div class="item-body">
+          <h3>桜あんぱん</h3><span class="en">Sakura Anpan</span>
+          <p>北海道産小豆を店で炊いた自家製こしあんに、塩漬け桜をひとつ。甘さ控えめです。</p>
+          <span class="price">¥260<small>税込</small></span>
+        </div>
+      </article>
+      <article class="item reveal" data-cat="sweet">
+        <div class="item-img" style="background:#f3e4c9"><span class="tag">季節限定</span><svg viewBox="0 0 200 160"><use href="#cinnamon"/></svg></div>
+        <div class="item-body">
+          <h3>カルダモンシナモンロール</h3><span class="en">Cinnamon Roll</span>
+          <p>北欧風にカルダモンを効かせて。冬の朝、あたたかいコーヒーと一緒にどうぞ。</p>
+          <span class="price">¥340<small>税込</small></span>
+        </div>
+      </article>
+      <article class="item reveal" data-cat="hard">
+        <div class="item-img" style="background:#e8d8bd"><svg viewBox="0 0 200 160"><use href="#rye"/></svg></div>
+        <div class="item-body">
+          <h3>ライ麦のパン</h3><span class="en">Pain de Seigle</span>
+          <p>ライ麦を50%配合した、ずっしり食べごたえのある一本。薄く切ってバターやチーズと。</p>
+          <span class="price">¥580<small>税込 / 1/2カット ¥300</small></span>
+        </div>
+      </article>
+      <article class="item reveal" data-cat="meal">
+        <div class="item-img" style="background:#f1e6d2"><span class="tag">11時〜</span><svg viewBox="0 0 200 160"><use href="#sandwich"/></svg></div>
+        <div class="item-body">
+          <h3>ハムと卵のサンドイッチ</h3><span class="en">Sandwich</span>
+          <p>はちみつ角食パンに、ハム・たまご・シャキシャキのレタスをたっぷり挟みました。</p>
+          <span class="price">¥480<small>税込</small></span>
+        </div>
+      </article>
+      <article class="item reveal" data-cat="meal">
+        <div class="item-img" style="background:#efdfc4"><span class="tag">11時〜</span><svg viewBox="0 0 200 160"><use href="#curry"/></svg></div>
+        <div class="item-body">
+          <h3>ごろごろ野菜のカレーパン</h3><span class="en">Curry Bread</span>
+          <p>じっくり煮込んだ自家製キーマカレーを包んで、米油でカラッと。惣菜パンの定番です。</p>
+          <span class="price">¥300<small>税込</small></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======== SCHEDULE ======== -->
+<section class="schedule" id="schedule">
+  <div class="container">
+    <div class="sec-title reveal">
+      <span class="en">Baking Schedule</span>
+      <h2>焼き上がり時間</h2>
+      <p>いちばんおいしい時間をめがけて、どうぞお越しください。</p>
+    </div>
+    <div class="timeline">
+      <div class="tl reveal"><div class="time">7:00</div><div><h4>開店・朝のパン</h4><p>クロワッサン<br>食パン・バゲット</p></div></div>
+      <div class="tl reveal"><div class="time">9:00</div><div><h4>ハード系</h4><p>カンパーニュ<br>ライ麦のパン</p></div></div>
+      <div class="tl reveal"><div class="time">11:00</div><div><h4>ランチのパン</h4><p>サンドイッチ<br>カレーパン</p></div></div>
+      <div class="tl reveal"><div class="time">14:00</div><div><h4>おやつの時間</h4><p>あんぱん<br>シナモンロール</p></div></div>
+      <div class="tl reveal"><div class="time">16:00</div><div><h4>夕方の焼き上がり</h4><p>2回目の食パン<br>バゲット</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== VOICE ======== -->
+<section id="voice">
+  <div class="container">
+    <div class="sec-title reveal">
+      <span class="en">Voice</span>
+      <h2>お客さまの声</h2>
+      <p>※ポートフォリオ用のサンプル文章です</p>
+    </div>
+    <div class="voice-grid">
+      <div class="voice reveal">
+        <div class="stars">★★★★★</div>
+        <p>出勤前にクロワッサンを買うのが日課になりました。サクサクの音で一日がはじまる感じがして、朝が少し好きになりました。</p>
+        <div class="voice-who"><div class="avatar" style="background:#b5763a">K</div><div><strong>Kさん</strong><small>30代・会社員</small></div></div>
+      </div>
+      <div class="voice reveal">
+        <div class="stars">★★★★★</div>
+        <p>子どもが食パンをそのまま食べたがるほど。添加物を使っていないので、家族みんな安心していただいています。</p>
+        <div class="voice-who"><div class="avatar" style="background:#8a5324">M</div><div><strong>Mさん</strong><small>40代・主婦</small></div></div>
+      </div>
+      <div class="voice reveal">
+        <div class="stars">★★★★☆</div>
+        <p>カンパーニュは週末の楽しみ。チーズとワインに合わせると最高です。人気なので取り置きがおすすめ！</p>
+        <div class="voice-who"><div class="avatar" style="background:#c9a06a">T</div><div><strong>Tさん</strong><small>50代・自営業</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== ACCESS ======== -->
+<section class="access" id="access">
+  <div class="container">
+    <div class="sec-title reveal">
+      <span class="en">Shop Info</span>
+      <h2>店舗情報</h2>
+    </div>
+    <div class="access-inner">
+      <div class="map reveal" aria-label="地図（イメージ）">
+        <svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="360" fill="#f3eadb"/>
+          <g stroke="#fffdf9" stroke-width="18" fill="none">
+            <path d="M0 120 H400"/><path d="M0 260 H400"/><path d="M130 0 V360"/><path d="M290 0 V360"/>
+          </g>
+          <path d="M0 330 C120 300 240 350 400 310" stroke="#cfe0e6" stroke-width="22" fill="none"/>
+          <rect x="150" y="140" width="120" height="100" rx="10" fill="#e3d4b8"/>
+          <rect x="20" y="20" width="90" height="80" rx="8" fill="#d8e3c8"/>
+          <rect x="310" y="140" width="70" height="100" rx="8" fill="#e8dcc6"/>
+          <text x="210" y="112" font-size="11" fill="#7a6656" text-anchor="middle" font-family="sans-serif">ひなた通り</text>
+          <text x="66" y="66" font-size="11" fill="#6f8a5a" text-anchor="middle" font-family="sans-serif">こもれび公園</text>
+          <g transform="translate(210 190)">
+            <path d="M0 -50 C-22 -50 -32 -32 -32 -20 C-32 4 0 26 0 26 C0 26 32 4 32 -20 C32 -32 22 -50 0 -50Z" fill="#b5763a"/>
+            <circle cx="0" cy="-22" r="11" fill="#fffdf9"/>
+          </g>
+          <text x="210" y="234" font-size="13" fill="#3b2a1d" text-anchor="middle" font-family="sans-serif" font-weight="bold">麦と灯</text>
+        </svg>
+      </div>
+      <div class="info reveal">
+        <dl>
+          <dt>店名</dt><dd>麦と灯（むぎとあかり）</dd>
+          <dt>住所</dt><dd>〒000-0000<br>ひなた市こもれび町1-2-3（架空の住所）</dd>
+          <dt>営業時間</dt><dd>7:00 – 18:00<br>※売り切れ次第終了</dd>
+          <dt>定休日</dt><dd>月曜・火曜</dd>
+          <dt>アクセス</dt><dd>ひなた駅 東口から徒歩5分</dd>
+          <dt>お支払い</dt><dd>現金 / 各種クレジットカード / 電子マネー</dd>
+          <dt>イートイン</dt><dd>8席（ドリンクメニューあり）</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== CTA ======== -->
+<section class="cta" id="cta">
+  <div class="container reveal">
+    <h2>焼きたてを、確実に。<br>お取り置き・ご予約承ります。</h2>
+    <p>前日18時までのご連絡で、ご希望のパンをご用意いたします。</p>
+    <!-- 本番ではお店の実際の電話番号に差し替えてください（href と表示の両方） -->
+    <a href="tel:000-0000-0000" class="btn">📞 000-0000-0000</a>
+    <p style="font-size:.75rem;margin:14px 0 0">※架空の番号です</p>
+  </div>
+</section>
+</main>
+
+<!-- ======== スマホ用 下部固定ボタン ======== -->
+<nav class="fixed-cta" aria-label="お問い合わせ">
+  <!-- 本番ではお店の実際の電話番号に差し替えてください -->
+  <a href="tel:000-0000-0000" class="call">📞 電話する</a>
+  <a href="#cta" class="reserve">🥐 お取り置き</a>
+</nav>
+
+<!-- ======== FOOTER ======== -->
+<footer>
+  <div class="container">
+    <div class="foot">
+      <a href="#top" class="logo">
+        <svg width="22" height="48" style="color:var(--wheat)"><use href="#wheat"/></svg>
+        <span>麦と灯<small>MUGI to AKARI</small></span>
+      </a>
+      <div class="sns" aria-label="SNS">
+        <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+        <a href="#" aria-label="LINE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4C6.5 4 2.5 7.4 2.5 11.6c0 3.7 3.2 6.8 7.6 7.4l-.5 2.5 3.4-2.4c5.3-.3 8.5-3.6 8.5-7.5C21.5 7.4 17.5 4 12 4Z"/></svg></a>
+      </div>
+    </div>
+    <div class="note">
+      <span>※本サイトはポートフォリオ用に制作した架空の店舗のLPです。実在の店舗・人物とは関係ありません。</span>
+      <span class="en">© 2026 MUGI to AKARI</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ヘッダーの背景
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll); onScroll();
+
+  // ハンバーガーメニュー
+  const hb = document.getElementById('hamburger');
+  const list = document.getElementById('menuList');
+  hb.addEventListener('click', () => {
+    const open = list.classList.toggle('open');
+    hb.classList.toggle('open', open);
+    hb.setAttribute('aria-expanded', open);
+  });
+  list.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    list.classList.remove('open'); hb.classList.remove('open'); hb.setAttribute('aria-expanded', false);
+  }));
+
+  // スクロールでふわっと表示
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 0.12 + 's';
+    io.observe(el);
+  });
+
+  // メニューの絞り込み
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const f = tab.dataset.filter;
+      document.querySelectorAll('.item').forEach(item => {
+        item.classList.toggle('hide', f !== 'all' && item.dataset.cat !== f);
+      });
+    });
+  });
+</script>
+</body>
+</html>
